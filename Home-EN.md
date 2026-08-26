@@ -44,13 +44,16 @@ and change it in *Settings*. Configure your ExHentai cookies, run
 
 | Topic | Page |
 |-------|------|
-| Deployment, volumes, scan-only libraries, TLS | [Deployment](Deployment) |
-| Using the UI (browse, reader, tags, downloads, favorites, settings) | [Usage](Usage) |
-| Backup & restore | [Backup](Backup) |
-| At-rest encryption & lost-key recovery | [Encryption](Encryption) |
+| Deployment, volumes, scan-only libraries, TLS | [Deployment](Deployment-EN) |
+| Using the UI (browse, reader, tags, downloads, favorites, settings) | [Usage](Usage-EN) |
+| Backup & restore | [Backup](Backup-EN) |
+| At-rest encryption & lost-key recovery | [Encryption](Encryption-EN) |
 | REST API reference | [API](API) · browsable [openapi.json](openapi.json) |
 | Development notes | [Development](Development) |
-| Troubleshooting | [FAQ](FAQ) |
+| Troubleshooting | [FAQ](FAQ-EN) |
+
+> Pages in Chinese: [首页](Home) · [部署](Deployment) · [使用指南](Usage) ·
+> [备份与恢复](Backup) · [静态加密](Encryption) · [常见问题](FAQ)
 
 ## License
 

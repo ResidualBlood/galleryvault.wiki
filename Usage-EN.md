@@ -1,0 +1,121 @@
+# Usage Guide
+
+The SPA uses hash routing (`#/library`, `#/gallery/7`, …), so browser refresh
+and back/forward need no server round trip.
+
+## Library (`#/library`)
+
+- Search by title, filter by category, and browse the indexed galleries with
+  pagination.
+- Click a cover to open the gallery detail page.
+- **Scan library** triggers a filesystem scan: new archives are ingested, and
+  galleries that are missing are soft-deleted (they come back after a rescan
+  once the directory is restored).
+
+## Gallery detail (`#/gallery/<id>`)
+
+- Shows metadata (size, adaptive units), tags and page thumbnails.
+- **Start reading** opens the reader (positioned at your last reading spot).
+- **Sync tags**: pulls that gallery's tags/metadata from ExHentai, or reuses
+  the favorites cache when available (no network).
+- The favorite folders the gallery belongs to are shown as badges, with an
+  **Unfavorite** button.
+
+## Reader (`#/reader/<id>/<page>`)
+
+- Streams one page at a time. Page with **←/→ arrows**, **space** or **click**.
+- **Advances to the next gallery after the last page**.
+- Preloads the next three pages, so paging is instant.
+- The progress bar shows `page / total · size` (adaptive B/KB/MB/GB).
+- Reading position is saved automatically.
+
+## Tags (`#/tags`)
+
+- Search the local tag set and see usage counts; filter with the group bar on
+  top (All / Tag / Artist / Character / Parody / Group / Female / Male /
+  Language / Category).
+- **The group filter stays visible across pages.**
+- In the Chinese UI, tags show their translations; multi-value tags (`A | B`)
+  only show the translated part (untranslated English aliases are hidden).
+- Results are capped at 500 per page.
+
+## Downloads (`#/downloads`)
+
+- Lists download tasks with their status (waiting / downloading / success /
+  failed / cancelled), filterable by status.
+- Active tasks show a **live progress bar** (`current/total` + percentage); the
+  list auto-refreshes every 2 seconds.
+- **Retries are resumable**: only the missing/failed pages are fetched; pages
+  already on disk are skipped.
+- Waiting/downloading tasks can be **cancelled**; failed/cancelled/successful
+  tasks can be **retried** (individually or in bulk with checkboxes).
+- With Telegram configured, you get notified on download success/failure and
+  scan completion.
+
+## Logs (`#/logs`)
+
+A single place for background tasks (library scan, tag sync, thumbnail
+generation, favorites metadata sync), split into two sections:
+
+- **Running**: start time · task name · `running · done/total` · progress bar ·
+  description · **Cancel** button; multiple tasks run side by side.
+- **Finished**: start time · task name · status badge (success / failed /
+  cancelled) · description & reason · **duration** · finish time; finished tasks
+  no longer show a progress bar.
+
+The page auto-refreshes every 2 seconds. The "Sync tags now / Generate now /
+Update translations now" buttons in Settings also leave a trace here.
+
+## Favorites (`#/favorites`)
+
+- Lists the ten ExHentai favorite folders: an enable toggle, a mode
+  (incremental download / watch only / force download) and the polling
+  interval; **Save** writes it all at once.
+- **Sync folder names** pulls the folder names from ExHentai.
+- **Check now** scans one folder; **Check all folders** scans them all.
+- Each folder shows cloud/local counts and sizes; a **progress ring** appears
+  next to the name while a check is running.
+- Every check caches the full metadata (title, tags, category, posted date,
+  size) into the database and **applies the fresh metadata** to already
+  downloaded galleries (tag replacement, category/title/posted/size refresh),
+  skipping when nothing changed, so repeated checks are cheap.
+- Click a folder name to open `#/favorites/<favcat>`: that folder's gallery
+  grid (checkboxes, **download selected**, **remove from favorites**), with
+  inline cloud covers and real sizes for cloud galleries.
+- **Manage favorites** (`#/favorites/manage`): **Scan for duplicate galleries**
+  groups different versions of the same work (DL / uncensored / language
+  re-uploads) so you can bulk **unfavorite** or **unfavorite and delete the
+  local copy**; false positives can be hidden with **Ignore selected**, and
+  ignored items can be restored from a separate page.
+
+### "download favorites" vs. "enabled"
+
+- **download favorites** in Settings is the global **automatic scheduled check**
+  master switch (checks by polling interval and downloads missing galleries).
+- The **enabled** checkbox per folder on the Favorites page decides whether that
+  folder takes part in the scheduled checks and whether it downloads during
+  them (unchecked = record only, never download).
+
+For automatic downloads all three must hold: the master switch is on + the
+folder is checked + the mode is "incremental/force download". A manual **Check
+now** is not gated by the master switch, but an unchecked folder only records
+even when checked manually.
+
+## Settings (`#/settings`)
+
+- **Library roots** (read-only): one filesystem path per line; new downloads
+  are never written here.
+- **Downloads**: root directory, concurrency, image quality (normal/original),
+  H@H network, `max_pages`.
+- **Account**: change password (this **revokes every logged-in session**) and
+  toggle *Require login*.
+- **ExHentai**: base URL and `ipb_member_id` / `ipb_pass_hash` / `igneous`
+  cookies, with a **Test login** button; cookies are never echoed back.
+- **Proxy**: HTTP or SOCKS5 (choose one).
+- **Tag sync**: automatic sync after scans/startup, interval and concurrency,
+  and a **Sync tags now** button.
+- **Thumbnails**: auto-generation toggle, **Generate now**, and the **live
+  thumbnail status**.
+- **Telegram**: bot token, chat ID, allowed user IDs, with a **Send test
+  message** button.
+- **Translation auto-update**: interval (minutes, 0 = off) and **Update now**.

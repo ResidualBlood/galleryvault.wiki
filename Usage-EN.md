@@ -22,6 +22,9 @@ manually to revisit it.
 
 - Search by title, filter by category, and browse the indexed galleries with
   pagination.
+- This page uses **infinite scroll**: the next page (25 galleries by default)
+  is appended as you near the bottom; the numbered pager at the bottom stays
+  as a fallback.
 - Click a cover to open the gallery detail page.
 - **Scan library** triggers a filesystem scan: new archives are ingested, and
   galleries that are missing are soft-deleted (they come back after a rescan
@@ -95,8 +98,16 @@ Update translations now" buttons in Settings also leave a trace here.
   downloaded galleries (tag replacement, category/title/posted/size refresh),
   skipping when nothing changed, so repeated checks are cheap.
 - Click a folder name to open `#/favorites/<favcat>`: that folder's gallery
-  grid (checkboxes, **download selected**, **remove from favorites**), with
-  inline cloud covers and real sizes for cloud galleries.
+  grid (checkboxes, **download selected**, **remove from favorites**, and an
+  **All / local only / cloud only** state filter), with inline cloud covers
+  and real sizes for cloud galleries. The list uses numbered pagination with
+  25 galleries per page by default.
+- The **Download missing items** button on the Favorites overview spawns a
+  per-folder pass that downloads cover files for every gallery missing one on
+  disk (shown inline in lists and duplicate groups).
+- Configuring **ExHentai cookies** (Settings → ExHentai, stored encrypted in
+  the database) is required — checks will fail and no favorites/covers are
+  fetched without them.
 - **Manage favorites** (`#/favorites/manage`): **Scan for duplicate galleries**
   groups different versions of the same work (DL / uncensored / language
   re-uploads) so you can bulk **unfavorite** or **unfavorite and delete the

@@ -57,3 +57,22 @@ a reverse proxy — see [Deployment → Security hardening](Deployment-EN).
 All three must hold: the **download favorites** master switch in Settings is on
 + the folder is **enabled** on the Favorites page + the mode is "incremental"
 or "force download". See [Usage → Favorites](Usage-EN).
+
+## Favorites check succeeds but no covers / the list is empty?
+
+- The backend needs **ExHentai cookies** configured (Settings → ExHentai →
+  fill in `ipb_member_id` / `ipb_pass_hash` / `igneous` and use "Test login").
+  They are stored **encrypted in the database** (`ENCRYPTION_KEY`) — do **not**
+  set `EXHENTAI_COOKIES` in `docker-compose.yml`. Without cookies `favorites.php`
+  redirects to the home page and the check silently records nothing.
+- Cover thumbnails are captured from the listing's thumbnail cells during a
+  check (`favorite_items.thumb`); run **Download missing items** on the
+  Favorites overview (or let the scheduled sync) to download the cover files
+  to the disk cache.
+
+## The page shows a different number per page?
+
+The gallery library uses **infinite scroll** (25 galleries per page, more as
+you scroll; page size selectable at the bottom). Favorite folders and the tag
+browse page use numbered pagination with a 25-per-page default. If you still
+see an old layout, hard-refresh (Ctrl+Shift+R) to load the new `assets/app.js`.

@@ -83,6 +83,20 @@ The frontend image ships a TLS template (the commented section of
 Setting the `ENCRYPTION_KEY` environment variable stores cookies / tokens /
 password hashes encrypted with AES-256-GCM. See [Encryption](Encryption-EN).
 
+### ExHentai cookies (required for favorites / cloud sync)
+
+Favorites checks, cover fetching and downloads all depend on an ExHentai
+session. Configure the cookies in the **first-run wizard** or **Settings →
+ExHentai** (`ipb_member_id` / `ipb_pass_hash` / `igneous`, verified with "Test
+login"); they are stored **encrypted in the database** (via `ENCRYPTION_KEY`)
+and never echoed back.
+
+> Note: **do not** set an `EXHENTAI_COOKIES` environment variable in
+> `docker-compose.yml` — the database is the single source of truth for
+> settings. Without cookies, favorites checks redirect to the home page and
+> silently record nothing (no covers, empty lists), which is easy to mistake
+> for a network/anti-abuse problem.
+
 ### Non-root runtime
 
 The backend image runs as an unprivileged user (`app`, uid 10001). On startup

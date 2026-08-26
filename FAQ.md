@@ -34,6 +34,10 @@
 
 修改 `docker-compose.yml` 的 `ports`（如 `8000:80` → `8080:80`）后 `docker compose up -d`。绑定域名由 nginx / 反代处理，参见 [部署 → 安全加固](Deployment)。
 
+## 通过 IPv6 地址访问时，删除/提交操作报「Cross-origin request rejected」？
+
+这是 v1.2.3 及更早版本的一个 bug：CSRF 的 Origin 校验用 `Host` 头的 `split(":", 1)[0]` 解析主机名，遇到 IPv6 字面量（如 `[240e:...]:8000`）会被错误截断，导致 `Origin` 与 `Host` 比较不一致、所有写操作（`DELETE`/`POST`/`PUT`）返回 403。已从 v1.2.4 修复（`Host` 改用 `urlparse` 解析）。升级后即可用 IPv6 地址正常操作；亦可通过域名 / nginx 反代访问以绕过。
+
 ## 收藏夹不自动下载？
 
 需同时满足：设置里 **download favorites** 总开关开启 + 收藏夹页对应文件夹已**启用** + 模式为「增量下载」或「强制下载」。详见 [使用指南 → 收藏夹](Usage)。

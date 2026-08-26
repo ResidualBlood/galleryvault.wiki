@@ -52,6 +52,15 @@ Edit the `ports` mapping in `docker-compose.yml` (e.g. `8000:80` →
 `8080:80`) and run `docker compose up -d`. Domain binding is handled by nginx /
 a reverse proxy — see [Deployment → Security hardening](Deployment-EN).
 
+## Write operations (delete/submit) fail with "Cross-origin request rejected" when accessed over IPv6?
+
+A bug in v1.2.3 and earlier: the CSRF origin check parsed the `Host` header with
+`split(":", 1)[0]`, which splits inside an IPv6 literal (e.g.
+`[240e:...]:8000`), so the `Origin` never matched the `Host` and every write
+(`DELETE`/`POST`/`PUT`) returned 403. Fixed in v1.2.4 (`Host` is parsed with
+`urlparse`). Upgrade to operate over IPv6, or access via a hostname / reverse
+proxy instead.
+
 ## Favorites aren't auto-downloading?
 
 All three must hold: the **download favorites** master switch in Settings is on

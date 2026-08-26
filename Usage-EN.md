@@ -3,6 +3,21 @@
 The SPA uses hash routing (`#/library`, `#/gallery/7`, …), so browser refresh
 and back/forward need no server round trip.
 
+## First-run wizard (`#/welcome`)
+
+Right after a fresh deploy (while the default password is still in use) the
+login flow lands on `#/welcome`, a three-step wizard:
+
+1. **Change the default password** — replace the built-in `p1a2s3s4` with a
+   strong password of your own (required; you can also do it from Settings).
+2. **Connect ExHentai** — enter the base URL and the `ipb_member_id` /
+   `ipb_pass_hash` / `igneous` cookies, with a *Test login* button. (optional)
+3. **Fill your library** — *Scan library* or *Check all folders*. (optional)
+
+Completed steps get a ✓; **Finish setup** enters the app. On an already
+configured instance login does not force the wizard — visit `#/welcome`
+manually to revisit it.
+
 ## Library (`#/library`)
 
 - Search by title, filter by category, and browse the indexed galleries with

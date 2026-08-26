@@ -67,6 +67,10 @@ manually to revisit it.
   already on disk are skipped.
 - Waiting/downloading tasks can be **cancelled**; failed/cancelled/successful
   tasks can be **retried** (individually or in bulk with checkboxes).
+- **A finished download is ingested into the index immediately** — the gallery
+  row, pages and tags are written straight from the download result (cover
+  thumbnail generated on first view), with **no full library scan**. The stored
+  signature matches the scanner, so a later manual scan skips it.
 - With Telegram configured, you get notified on download success/failure and
   scan completion.
 

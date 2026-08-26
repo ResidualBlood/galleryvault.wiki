@@ -72,7 +72,7 @@ or "force download". See [Usage → Favorites](Usage-EN).
 
 ## The page shows a different number per page?
 
-The gallery library uses **infinite scroll** (25 galleries per page, more as
+The gallery library uses **infinite scroll** (24 galleries per page, more as
 you scroll; page size selectable at the bottom). Favorite folders and the tag
 browse page use numbered pagination with a 25-per-page default. If you still
 see an old layout, hard-refresh (Ctrl+Shift+R) to load the new `assets/app.js`.

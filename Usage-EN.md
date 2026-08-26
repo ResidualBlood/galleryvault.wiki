@@ -22,7 +22,7 @@ manually to revisit it.
 
 - Search by title, filter by category, and browse the indexed galleries with
   pagination.
-- This page uses **infinite scroll**: the next page (25 galleries by default)
+- This page uses **infinite scroll**: the next page (24 galleries by default)
   is appended as you near the bottom; the numbered pager at the bottom stays
   as a fallback.
 - Click a cover to open the gallery detail page.
@@ -101,7 +101,7 @@ Update translations now" buttons in Settings also leave a trace here.
   grid (checkboxes, **download selected**, **remove from favorites**, and an
   **All / local only / cloud only** state filter), with inline cloud covers
   and real sizes for cloud galleries. The list uses numbered pagination with
-  25 galleries per page by default.
+  24 galleries per page by default.
 - The **Download missing items** button on the Favorites overview spawns a
   per-folder pass that downloads cover files for every gallery missing one on
   disk (shown inline in lists and duplicate groups).

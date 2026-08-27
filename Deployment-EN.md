@@ -19,6 +19,10 @@ The images on Docker Hub are multi-arch manifests for `linux/amd64` and
 `linux/arm64`; `docker compose pull` fetches the architecture that matches the
 host automatically.
 
+> All three services set `restart: always` (containers restart automatically on
+> an abnormal exit) and log rotation (json-file driver, ≤10MB per file, 3 files
+> kept, ≤30MB total).
+
 Then open `http://<host>:8000` and log in with the default password
 `p1a2s3s4` — **change it in Settings right away** (the default is for first
 login only).

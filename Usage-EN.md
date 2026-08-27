@@ -77,7 +77,9 @@ manually to revisit it.
   thumbnail generated on first view), with **no full library scan**. The stored
   signature matches the scanner, so a later manual scan skips it.
 - With Telegram configured, you get notified on download success/failure and
-  scan completion.
+  scan completion; download notifications default to a **summary** digest (a
+  bulk run collapses into one message), switchable to immediate / failures-only
+  / off in Settings.
 
 ## Logs (`#/logs`)
 
@@ -151,6 +153,7 @@ even when checked manually.
   and a **Sync tags now** button.
 - **Thumbnails**: auto-generation toggle, **Generate now**, and the **live
   thumbnail status**.
-- **Telegram**: bot token, chat ID, allowed user IDs, with a **Send test
-  message** button.
+- **Telegram**: bot token, chat ID, allowed user IDs, **notification level**
+  (summary / immediate / failures-only / off), with a **Send test message**
+  button.
 - **Translation auto-update**: interval (minutes, 0 = off) and **Update now**.

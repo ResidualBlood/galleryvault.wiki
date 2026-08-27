@@ -37,7 +37,8 @@ and change it in *Settings*. Configure your ExHentai cookies, run
   scan with ignore/restore.
 - **Reader & history** — streaming paging, keyboard/space/click, auto-advance,
   saved reading position.
-- **Telegram notifications**, activity log page, optional at-rest encryption
+- **Telegram notifications** (download digest by default), activity log page,
+  optional at-rest encryption
   (`ENCRYPTION_KEY`, AES-256-GCM), non-root runtime, rate limiting.
 
 ## Where to go next

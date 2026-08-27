@@ -26,6 +26,8 @@ manually to revisit it.
   is appended as you near the bottom; the numbered pager at the bottom stays
   as a fallback.
 - Click a cover to open the gallery detail page.
+- When filtering by a tag, the active tag is shown at the top of the library
+  and can be cleared with one click.
 - **Scan library** triggers a filesystem scan: new archives are ingested, and
   galleries that are missing are soft-deleted (they come back after a rescan
   once the directory is restored).
@@ -33,6 +35,7 @@ manually to revisit it.
 ## Gallery detail (`#/gallery/<id>`)
 
 - Shows metadata (size, adaptive units), tags and page thumbnails.
+- **Click a tag** to jump to the library filtered to every gallery carrying it.
 - **Start reading** opens the reader (positioned at your last reading spot).
 - **Sync tags**: pulls that gallery's tags/metadata from ExHentai, or reuses
   the favorites cache when available (no network).
@@ -53,6 +56,8 @@ manually to revisit it.
   top (All / Tag / Artist / Character / Parody / Group / Female / Male /
   Language / Category).
 - **The group filter stays visible across pages.**
+- **Clicking a tag in the cloud** opens the library filtered to all galleries
+  carrying that tag; tags on the gallery detail page are clickable too.
 - In the Chinese UI, tags show their translations; multi-value tags (`A | B`)
   only show the translated part (untranslated English aliases are hidden).
 - Results are capped at 500 per page.

@@ -32,6 +32,24 @@ manually to revisit it.
   galleries that are missing are soft-deleted (they come back after a rescan
   once the directory is restored).
 
+## Duplicate copies (`#/duplicates`)
+
+- When the same gallery (same gid) exists under **more than one scan root**
+  (an EhViewer download directory, a CBZ archive, a manual copy), the scan
+  keeps one copy automatically per the **duplicate-copy policy** (`duplicate_policy`
+  in Settings) and records every other copy on this page.
+- Policies: `keep_first` (default — the already-stored copy wins),
+  `prefer_more_pages`, `prefer_newer`, `prefer_larger`, `prefer_smaller`,
+  `manual` (never auto-resolve — everything is listed for manual review).
+- Each duplicate group shows every copy with a cover thumbnail, tags, page
+  count, size and posted date; the copy the index currently points at carries a
+  *current* badge.
+- Actions: **Keep this copy** (re-point the index at it), **Keep & delete
+  others** (delete the other copies' files from disk — paths are restricted to
+  the scan roots), **Dismiss group** (hide it; restorable).
+- The **Scan library** button re-scans immediately to refresh the list;
+  dismissed groups stay hidden until the on-disk copies actually change.
+
 ## Gallery detail (`#/gallery/<id>`)
 
 - Shows metadata (size, adaptive units), tags and page thumbnails.

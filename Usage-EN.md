@@ -30,7 +30,9 @@ manually to revisit it.
   and can be cleared with one click.
 - **Scan library** triggers a filesystem scan: new archives are ingested, and
   galleries that are missing are soft-deleted (they come back after a rescan
-  once the directory is restored).
+  once the directory is restored). The completion Telegram notification
+  appends `N duplicate-copy group(s) found (gid …)` when duplicates were
+  detected, pointing to the Duplicate copies page.
 
 ## Duplicate copies (`#/duplicates`)
 

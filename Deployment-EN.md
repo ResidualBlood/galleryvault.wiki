@@ -110,10 +110,15 @@ it fixes ownership of `/downloads` and `/gv-cache` and drops privileges;
 ## Upgrading
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ResidualBlood/galleryvault/main/docker-compose.yml -o docker-compose.yml   # fetch latest compose
 docker compose pull
 docker compose up -d
 ```
 
 Database migrations (Alembic) run automatically when the backend starts — no
-manual step needed.
+manual step needed. Images use the `:latest` tag, so `pull` fetches new
+releases.
+
+> Do **not** overwrite your local `docker-compose.yml` with
+> `curl -o docker-compose.yml` — it likely contains your customizations (ports,
+> volume mounts, `ENCRYPTION_KEY`, …). If you need a newer compose template,
+> back it up first and merge the changes by hand.

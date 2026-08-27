@@ -37,3 +37,4 @@ docker compose up -d
 - **[API 参考](API)** — 完整 REST API
 - **[开发指南](Development)** — 架构、项目布局、开发约定
 - **[常见问题](FAQ)** — 排查与技巧
+- **[界面截图](Screenshots)** — 画廊库、标签云、收藏夹、下载、阅读器、日志、设置（中英文对照）

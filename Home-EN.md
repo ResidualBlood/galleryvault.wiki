@@ -51,9 +51,11 @@ and change it in *Settings*. Configure your ExHentai cookies, run
 | REST API reference | [API](API) · browsable [openapi.json](openapi.json) |
 | Development notes | [Development](Development) |
 | Troubleshooting | [FAQ](FAQ-EN) |
+| UI screenshots (EN & 中文) | [Screenshots](Screenshots-EN) |
 
 > Pages in Chinese: [首页](Home) · [部署](Deployment) · [使用指南](Usage) ·
-> [备份与恢复](Backup) · [静态加密](Encryption) · [常见问题](FAQ)
+> [备份与恢复](Backup) · [静态加密](Encryption) · [常见问题](FAQ) ·
+> [界面截图](Screenshots)
 
 ## License
 

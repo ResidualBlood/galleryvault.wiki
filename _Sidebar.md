@@ -7,3 +7,4 @@
 - [API 参考](API) · [API (EN)](API)
 - [开发指南](Development) · [Development (EN)](Development)
 - [常见问题](FAQ) · [FAQ](FAQ-EN)
+- [界面截图](Screenshots) · [Screenshots](Screenshots-EN)

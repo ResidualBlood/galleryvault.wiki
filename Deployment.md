@@ -14,6 +14,8 @@
 docker compose up -d
 ```
 
+Docker Hub 上的镜像是 `linux/amd64` 与 `linux/arm64` 双架构 manifest，`docker compose pull` 会自动拉取与宿主机匹配的架构。
+
 启动后打开 `http://<host>:8000`，用默认密码 `p1a2s3s4` 登录——**登录后请立即在设置中修改密码**（默认密码只供首次使用）。
 
 ## 数据目录

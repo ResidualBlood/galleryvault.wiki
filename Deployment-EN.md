@@ -15,6 +15,10 @@ container names:
 docker compose up -d
 ```
 
+The images on Docker Hub are multi-arch manifests for `linux/amd64` and
+`linux/arm64`; `docker compose pull` fetches the architecture that matches the
+host automatically.
+
 Then open `http://<host>:8000` and log in with the default password
 `p1a2s3s4` — **change it in Settings right away** (the default is for first
 login only).

@@ -110,7 +110,7 @@ it fixes ownership of `/downloads` and `/gv-cache` and drops privileges;
 ## Upgrading
 
 ```bash
-git pull          # refresh docker-compose.yml / README
+curl -fsSL https://raw.githubusercontent.com/ResidualBlood/galleryvault/main/docker-compose.yml -o docker-compose.yml   # fetch latest compose
 docker compose pull
 docker compose up -d
 ```

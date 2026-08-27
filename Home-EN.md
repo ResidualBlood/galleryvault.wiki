@@ -12,8 +12,8 @@ The interface is available in English and Chinese (中文).
 ## Quick start
 
 ```bash
-git clone https://github.com/ResidualBlood/galleryvault
-cd galleryvault
+mkdir galleryvault && cd galleryvault
+curl -fsSL https://raw.githubusercontent.com/ResidualBlood/galleryvault/main/docker-compose.yml -o docker-compose.yml
 docker compose up -d
 ```
 

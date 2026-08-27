@@ -80,7 +80,7 @@ Docker Hub 上的镜像是 `linux/amd64` 与 `linux/arm64` 双架构 manifest，
 ## 升级
 
 ```bash
-git pull          # 更新 docker-compose.yml / README
+curl -fsSL https://raw.githubusercontent.com/ResidualBlood/galleryvault/main/docker-compose.yml -o docker-compose.yml   # 拉取最新 compose
 docker compose pull
 docker compose up -d
 ```

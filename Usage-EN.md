@@ -164,6 +164,28 @@ folder is checked + the mode is "incremental/force download". A manual **Check
 now** is not gated by the master switch, but an unchecked folder only records
 even when checked manually.
 
+### The three modes
+
+Every check records **all** folder galleries into the local set
+(`favorite_items`); the modes differ only in which galleries are candidates for
+download:
+
+- **Incremental download**: only downloads galleries **seen for the first time**
+  — gids not yet recorded locally (i.e. newly added to the folder). So after a
+  folder has been checked once, the existing favorites are *not* downloaded by
+  incremental mode (they are already recorded and no longer count as "new").
+- **Watch only**: records counts/sizes, never downloads.
+- **Force download**: skips the recorded-set filter and queues **every gallery
+  in the folder that is not already in the local library** (the `galleries`
+  table). Galleries already in the library are still skipped, so nothing is
+  re-downloaded.
+
+Incremental and force both skip galleries already in the local library. To pull
+down an already-checked folder's backlog, temporarily switch the mode to
+**force download** and run **Check now** (or tick **Download selected** inside
+`#/favorites/<favcat>`), then switch back to incremental to follow only new
+additions again.
+
 ## Settings (`#/settings`)
 
 - **Library roots**: one filesystem path per line; new downloads

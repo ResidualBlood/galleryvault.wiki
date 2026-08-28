@@ -16,6 +16,18 @@
 
 图片由后端直接流式传给浏览器。旧版本按文件默认的 8KB 小块传输，每个小块都要跨线程池往返一次，大文件吞吐被压在 ~1MB/s，动图 WebP（单张动辄十几 MB）体验最明显。已修复为 256KB 分块读取（实测同文件 ~918KB/s → ~466MB/s，提速约 500 倍）；小图输出完全一致，无感知影响。
 
+## 下载任务失败，日志报 `image download request failed`？
+
+这是**网络瞬时故障**（ExHentai / H@H 节点或代理链路），不是应用 bug，可在下载页重试。诊断看后端日志（升级到修复版后每行带 `[error='...']`）：
+
+```bash
+docker logs galleryvault-backend --since 6h | grep -E "download task failed|page download failed"
+```
+
+- `[error='ReadTimeout']` → H@H 节点断流/太慢，换节点或换时段。
+- `[error='ConnectTimeout']` / `[error='ConnectError']` / `[error='RemoteProtocolError']` → 代理链路不稳。若走 hy2（QUIC/UDP）等 UDP 代理，国际链路抖动容易断长流，建议换 TCP 系协议（VLESS+TCP / Reality / SS / Trojan），或把 `page_concurrency` 调低。
+- `EhClientError: ExHentai request failed` → 页面/API 请求的瞬时网络错误，已自动退避 30s 重试，一般不用管。
+
 ## 下载没有并发/速度上不去？
 
 - 设置里的 `download_concurrency` 控制同时下载的画廊数。

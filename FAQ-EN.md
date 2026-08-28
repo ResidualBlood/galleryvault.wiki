@@ -33,6 +33,26 @@ MB per page). This is fixed by reading 256KB chunks instead (measured
 ~918KB/s → ~466MB/s on the same file, roughly 500× faster); small images are
 unaffected.
 
+## A download failed; the logs say `image download request failed`?
+
+That's a **transient network failure** (ExHentai / H@H node or your proxy link),
+not an app bug — retry it from the Downloads page. To diagnose, check the
+backend logs (on the fixed build each line carries an `[error='...']` suffix):
+
+```bash
+docker logs galleryvault-backend --since 6h | grep -E "download task failed|page download failed"
+```
+
+- `[error='ReadTimeout']` → a H@H node stalled / is too slow; try another node
+  or a different time window.
+- `[error='ConnectTimeout']` / `[error='ConnectError']` /
+  `[error='RemoteProtocolError']` → the proxy path is unstable. If you route
+  through a UDP proxy such as Hysteria 2, jitter on the international link can
+  drop long-lived streams — prefer a TCP-based protocol (VLESS+TCP / Reality /
+  Shadowsocks / Trojan), or lower `page_concurrency`.
+- `EhClientError: ExHentai request failed` → transient network error on a
+  page/API request; it already backs off 30s and retries on its own.
+
 ## Downloads don't use concurrency / are slow?
 
 - `download_concurrency` in Settings controls how many galleries download at

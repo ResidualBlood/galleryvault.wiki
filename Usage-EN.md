@@ -144,8 +144,12 @@ Update translations now" buttons in Settings also leave a trace here.
 - **Manage favorites** (`#/favorites/manage`): **Scan for duplicate galleries**
   groups different versions of the same work (DL / uncensored / language
   re-uploads) so you can bulk **unfavorite** or **unfavorite and delete the
-  local copy**; false positives can be hidden with **Ignore selected**, and
-  ignored items can be restored from a separate page.
+  local copy** — this deletes every physical copy of the gid under the library
+  roots; if a copy cannot be deleted (e.g. a read-only mount or permission
+  problem) the toast and the Logs page report it, and the gallery row is kept
+  so the next scan does not re-import it as a fresh gallery; false positives
+  can be hidden with **Ignore selected**, and ignored items can be restored
+  from a separate page.
 
 ### "download favorites" vs. "enabled"
 

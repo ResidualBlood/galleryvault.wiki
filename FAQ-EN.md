@@ -23,6 +23,16 @@ not affect existing galleries; adding the directory back and rescanning
 restores them. To avoid false expunges, remove the path from *Library roots*
 before removing the directory.
 
+## The reader is slow to open large / animated (WebP) pages?
+
+Pages are streamed straight from the backend to the browser. Older versions
+sent them in the file's default 8KB chunks, and every chunk crosses a
+threadpool boundary inside the streaming response — capping large-file
+throughput at ~1MB/s (most noticeable for animated WebP, which can be tens of
+MB per page). This is fixed by reading 256KB chunks instead (measured
+~918KB/s → ~466MB/s on the same file, roughly 500× faster); small images are
+unaffected.
+
 ## Downloads don't use concurrency / are slow?
 
 - `download_concurrency` in Settings controls how many galleries download at

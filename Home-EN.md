@@ -27,20 +27,23 @@ and change it in *Settings*. Configure your ExHentai cookies, run
 1. **Log in to ExHentai**: Settings → ExHentai, fill in `ipb_member_id` /
    `ipb_pass_hash` / `igneous` and verify with *Test login* (cookies are stored
    encrypted, never in the compose file).
-2. **Read your favorites**: run *Sync folder names* then *Check all folders* on
-   the Favorites page — metadata (title, tags, cover, size) is cached and the
-   favorite set recorded.
+2. **Read your favorites without downloading**: set the folder mode to *watch
+   only* on the Favorites page, then run *Sync folder names* and *Check all
+   folders* — metadata (title, tags, cover, size) is cached and the favorite
+   set recorded, but **nothing is downloaded**.
 3. **Scan the library**: put existing galleries under a library root and hit
    *Scan library*; the metadata cache from step 2 is reused.
-4. **Deduplicate**: group versions of the same work with *Manage favorites →
-   Scan for duplicates*; clean up same-gid copies across scan roots on the
-   *Duplicate copies* page.
-5. **Enable auto-download**: turn on the **download favorites** master switch,
-   tick the folders to watch with *incremental* mode and an interval (e.g. 10
-   minutes); newly favorited galleries download automatically.
-6. **Backfill existing favorites (optional)**: to pull down favorites you do
-   not have locally, switch the folder to *force* once and run *Check now*
-   (already-local galleries are skipped), then switch back to *incremental*.
+4. **Deduplicate first**: group versions of the same work with *Manage
+   favorites → Scan for duplicates* (cloud and local items are compared
+   together, so duplicates can be unfavorited/ignored before downloading);
+   clean up same-gid copies across scan roots on the *Duplicate copies* page.
+5. **Start downloading**: switch the folder mode to *force* and run *Check
+   now* — every folder gallery **not in the local library** is queued once
+   (already-local galleries are skipped).
+6. **Switch to incremental + schedule**: once the backlog is down, switch the
+   mode back to *incremental* and turn on the **download favorites** master
+   switch with an interval (e.g. 10 minutes); newly favorited galleries
+   download automatically.
 
 ## Feature highlights
 

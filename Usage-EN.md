@@ -55,6 +55,8 @@ manually to revisit it.
 ## Gallery detail (`#/gallery/<id>`)
 
 - Shows metadata (size, adaptive units), tags and page thumbnails.
+- Page thumbnails are paginated, **30 per page by default** (switchable to
+  5/30/50/100/200/500).
 - **Click a tag** to jump to the library filtered to every gallery carrying it.
 - **Start reading** opens the reader (positioned at your last reading spot).
 - **Sync tags**: pulls that gallery's tags/metadata from ExHentai, or reuses

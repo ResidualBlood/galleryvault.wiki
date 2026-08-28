@@ -204,6 +204,9 @@ additions again.
 - **Thumbnails**: auto-generation toggle, **Generate now**, and the **live
   thumbnail status**.
 - **Telegram**: bot token, chat ID, allowed user IDs, **notification level**
-  (summary / immediate / failures-only / off), with a **Send test message**
-  button.
+  (summary / immediate / failures-only / off) and **notification language**
+  (中文 / English) — download, scan, favorites-check and bot-reply
+  notifications all use the selected language, formatted as Telegram HTML
+  (bold titles, mono gids); gallery titles are never translated. A **Send test
+  message** button verifies the bot can reach the chat.
 - **Translation auto-update**: interval (minutes, 0 = off) and **Update now**.

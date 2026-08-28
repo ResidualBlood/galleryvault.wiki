@@ -45,6 +45,33 @@ and change it in *Settings*. Configure your ExHentai cookies, run
    switch with an interval (e.g. 10 minutes); newly favorited galleries
    download automatically.
 
+### Scope
+
+GalleryVault is built **primarily for galleries downloaded by
+[Ehviewer_CN_SXJ](https://github.com/xiaojieonly/Ehviewer_CN_SXJ)**: a
+`<gid>-<title>/` image folder plus a **`.ehviewer`** metadata file (SpiderInfo
+VERSION1/VERSION2 with the gid/token and a per-page pToken), which the scanner
+parses to restore the gallery identity exactly.
+
+The `.ehviewer` format originates from Hippo Seven's EhViewer
+(`com.hippo.ehviewer.spider.SpiderInfo`), so **any EhViewer-family client
+writes a compatible file** and can be ingested directly:
+
+- **Original EhViewer** ([seven332/EhViewer](https://github.com/seven332/EhViewer),
+  deprecated); current active branches **FooIbar/EhViewer** (Material Design 3),
+  **Ehviewer-Overhauled/EhViewer**, **EhViewer-NekoInverter/EhViewer**,
+  **exzhawk/EhViewer**, **AdNotFound/EhViewer** and other forks.
+- Cross-platform ports: **EhViewer-Apple** (iOS/macOS), **Ehviewer_OHOS**
+  (HarmonyOS).
+- Companion tools: **LRReader** (Android, a LANraragi client),
+  **exhentai-manga-manager**, **ehviewer_manga_manager** (Python CLI),
+  LANraragi's `Ehviewer.pm` metadata plugin.
+
+Other formats are supported at reduced fidelity: plain image folders named
+`<gid>-<title>` **without** an `.ehviewer` file and **CBZ/CBR** archives (gid
+must prefix the file name). Galleries without a gid can be browsed but
+**cannot take part in downloads, dedupe or duplicate-copy resolution**.
+
 ## Feature highlights
 
 - **Local gallery library** — scan Ehviewer exports, CBZ/CBR archives and image

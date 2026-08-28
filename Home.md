@@ -37,6 +37,18 @@ docker compose up -d
 5. **开始下载**：模式切到「强制下载」→「立即检查」，把文件夹里**不在本地库**的画廊一次排入下载（已在本地的自动跳过）。
 6. **切回增量 + 定时**：存量下完切回「增量下载」，设置打开 **download favorites**、间隔按需（如 10 分钟）；新加收藏自动下载。
 
+### 适用范围
+
+本项目**首要面向 [Ehviewer_CN_SXJ](https://github.com/xiaojieonly/Ehviewer_CN_SXJ) 下载的画廊**：下载目录为 `<gid>-<标题>/` 图片文件夹 + `.ehviewer` 元数据文件（SpiderInfo VERSION1/VERSION2，含 gid/token 与每页 pToken），扫描器据此精确还原画廊身份。
+
+`.ehviewer` 源自 Hippo Seven 的 EhViewer（`com.hippo.ehviewer.spider.SpiderInfo`），**同源客户端写出的格式完全兼容**，可直接入库：
+
+- **EhViewer 原版**（[seven332/EhViewer](https://github.com/seven332/EhViewer)，已弃用）；当前主流分支 **FooIbar/EhViewer**（MD3）、**Ehviewer-Overhauled/EhViewer**、**EhViewer-NekoInverter/EhViewer**、**exzhawk/EhViewer**、**AdNotFound/EhViewer** 等。
+- 跨平台移植：**EhViewer-Apple**（iOS/macOS）、**Ehviewer_OHOS**（鸿蒙）。
+- 周边工具：**LRReader**（Android·LANraragi 客户端）、**exhentai-manga-manager**、**ehviewer_manga_manager**（Python CLI）、**LANraragi** 的 `Ehviewer.pm` 元数据插件。
+
+其余格式按能力降级支持：无 `.ehviewer` 的 `<gid>-<标题>` 图片文件夹、**CBZ/CBR**（gid 需在文件名开头）。无 gid 的画廊可浏览，但**无法参与下载/查重/重复副本解析**。
+
 ## 文档导航
 
 - **[部署](Deployment)** — compose 部署、数据目录、容器名、库挂载、安全加固

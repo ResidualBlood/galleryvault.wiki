@@ -78,10 +78,12 @@ writes a compatible file** and can be ingested directly:
 
 Other formats:
 
-- **[JHenTai](https://github.com/jiangtian616/JHenTai)** (desktop) download
-  directories are **natively supported**: `<gid> - <title>/` plus a `metadata`
-  JSON, so the full gallery identity (gid/token/tags/category/published time)
-  is restored on scan.
+- **[JHenTai](https://github.com/jiangtian616/JHenTai)** (cross-platform Flutter,
+  Android/iOS/Windows/macOS/Linux) download directories are **natively
+  supported**: `<gid> - <title>/` plus a `metadata` JSON, so the full gallery
+  identity (gid/token/tags/category/published time) is restored on scan.
+  **This support is new and not yet validated against much real data** — please
+  file an issue with a sample `metadata` file if you hit a parsing problem.
 - Reduced fidelity: plain image folders named `<gid>-<title>` **without** an
   `.ehviewer` file and **CBZ/CBR** archives (gid must prefix the file name).
   Galleries without a gid can be browsed but **cannot take part in downloads,

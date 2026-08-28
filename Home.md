@@ -49,7 +49,7 @@ docker compose up -d
 
 其余格式：
 
-- **[JHenTai](https://github.com/jiangtian616/JHenTai)**（桌面端）下载目录**原生支持**：`<gid> - <标题>/` + `metadata` JSON，扫描直接还原完整身份（gid/token/标签/分类/发布时间）。
+- **[JHenTai](https://github.com/jiangtian616/JHenTai)**（全平台 Flutter，Android/iOS/Windows/macOS/Linux）下载目录**原生支持**：`<gid> - <标题>/` + `metadata` JSON，扫描直接还原完整身份（gid/token/标签/分类/发布时间）。**该格式支持较新，尚未大量实测**，如遇解析异常请附样例 `metadata` 提交 issue。
 - 按能力降级支持：无 `.ehviewer` 的 `<gid>-<标题>` 图片文件夹、**CBZ/CBR**（gid 需在文件名开头）。无 gid 的画廊可浏览，但**无法参与下载/查重/重复副本解析**。
 
 ## 文档导航

@@ -193,7 +193,11 @@ additions again.
   roots when the mount is writable; on a read-only mount the deletion fails and
   is reported in the toast and on the Logs page.
 - **Downloads**: root directory, concurrency, image quality (normal/original),
-  H@H network, `max_pages`.
+  H@H network, `max_pages`. Slow-H@H-node watchdogs: **image max time**
+  (seconds), **image slow warmup** (seconds) and **image min speed** (KB/s) — a
+  single image is aborted once it exceeds the total wall-clock budget, or once
+  it averages below the minimum throughput after the warm-up window, and is
+  retried with backoff instead of holding the whole gallery hostage.
 - **Account**: change password (this **revokes every logged-in session**) and
   toggle *Require login*.
 - **ExHentai**: base URL and `ipb_member_id` / `ipb_pass_hash` / `igneous`

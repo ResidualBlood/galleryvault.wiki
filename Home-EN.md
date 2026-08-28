@@ -76,10 +76,16 @@ writes a compatible file** and can be ingested directly:
   (Python CLI), [**LANraragi**](https://github.com/Difegue/LANraragi)'s
   `Ehviewer.pm` metadata plugin.
 
-Other formats are supported at reduced fidelity: plain image folders named
-`<gid>-<title>` **without** an `.ehviewer` file and **CBZ/CBR** archives (gid
-must prefix the file name). Galleries without a gid can be browsed but
-**cannot take part in downloads, dedupe or duplicate-copy resolution**.
+Other formats:
+
+- **[JHenTai](https://github.com/jiangtian616/JHenTai)** (desktop) download
+  directories are **natively supported**: `<gid> - <title>/` plus a `metadata`
+  JSON, so the full gallery identity (gid/token/tags/category/published time)
+  is restored on scan.
+- Reduced fidelity: plain image folders named `<gid>-<title>` **without** an
+  `.ehviewer` file and **CBZ/CBR** archives (gid must prefix the file name).
+  Galleries without a gid can be browsed but **cannot take part in downloads,
+  dedupe or duplicate-copy resolution**.
 
 ## Feature highlights
 

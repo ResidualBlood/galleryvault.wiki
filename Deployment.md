@@ -25,7 +25,7 @@ Docker Hub 上的镜像是 `linux/amd64` 与 `linux/arm64` 双架构 manifest，
 | 路径 | 说明 |
 |------|------|
 | `./db-data` | PostgreSQL 数据（索引、设置、历史），容器重建后保留 |
-| `./library` | **只读库目录**：已有画廊归档（Ehviewer 导出、CBZ/CBR），新下载不会写入 |
+| `./library` | **库目录**：已有画廊归档（Ehviewer 导出、CBZ/CBR），新下载不会写入；删除画廊时若挂载可写会一并删除这里对应文件 |
 | `./downloads` | **下载目录**：新下载的画廊存放于此，自动扫描 |
 | `./cache` | **缩略图缓存**（自动生成），不会写入画廊目录 |
 
@@ -33,7 +33,7 @@ Docker Hub 上的镜像是 `linux/amd64` 与 `linux/arm64` 双架构 manifest，
 
 ## 将其他 Ehviewer 下载目录作为「仅扫描不下载」的库
 
-如果有多份 Ehviewer 下载内容想让它们都被扫描、但**新下载只写入 `download_root`**，把它们挂载进 backend 容器（建议 `:ro` 只读），再在「设置 → 库根目录（只读）」加入容器内路径：
+如果有多份 Ehviewer 下载内容想让它们都被扫描、但**新下载只写入 `download_root`**，把它们挂载进 backend 容器（建议 `:ro` 只读，仅当不需要在该目录里删除画廊时），再在「设置 → 库根目录」加入容器内路径：
 
 ```yaml
     volumes:
@@ -45,10 +45,10 @@ Docker Hub 上的镜像是 `linux/amd64` 与 `linux/arm64` 双架构 manifest，
 
 1. 在 `docker-compose.yml` 的 `backend.volumes` 下追加一行（宿主路径换成你的目录，容器内路径任取）。
 2. 重启 backend：`docker compose up -d backend`。
-3. 在「设置 → 库根目录（只读）」加入该容器内路径（每行一个）并保存。
+3. 在「设置 → 库根目录」加入该容器内路径（每行一个）并保存。
 4. 点击「扫描库」开始索引（保存设置不会自动触发扫描）。
 
-`library_roots` 是只读库根：画廊会被索引、标签同步正常，但新下载只会落到 `download_root`，绝不会写入这些目录。容器需能读取宿主目录（权限 ≥ `755`）。
+`library_roots` 是库根：画廊会被索引、标签同步正常，但新下载只会落到 `download_root`，绝不会写入这些目录。删除画廊时**若挂载可写**会一并删除库根下的对应文件；若挂载为只读，删除会失败并在 toast 与日志页提示（DB 行保留，不会被下次扫描当作新画廊重新入库）。容器需能读取宿主目录（权限 ≥ `755`）。
 
 ## 安全加固
 
@@ -77,7 +77,7 @@ Docker Hub 上的镜像是 `linux/amd64` 与 `linux/arm64` 双架构 manifest，
 
 ### 非 root 运行
 
-后端镜像默认以非特权用户运行（容器内 `app`，uid 10001），启动时会自动调整 `/downloads`、`/gv-cache` 属主并降权，`/library` 保持只读。
+后端镜像默认以非特权用户运行（容器内 `app`，uid 10001），启动时会自动调整 `/downloads`、`/gv-cache` 属主并降权。若想让 `./library` 等库根目录支持删除画廊，需确保该目录对容器内 `app` 用户（uid 10001）可写（宿主 `chown -R 10001:10001` 或组写权限），否则删除会失败并如实报告。
 
 ## 升级
 

@@ -32,7 +32,7 @@ login only).
 | Path | Purpose |
 |------|---------|
 | `./db-data` | PostgreSQL data (index, settings, history) — survives container recreation |
-| `./library` | **Read-only library**: your existing archives (Ehviewer exports, CBZ/CBR). New downloads never land here |
+| `./library` | **Library**: your existing archives (Ehviewer exports, CBZ/CBR). New downloads never land here; deleting a gallery removes its files here when the mount is writable |
 | `./downloads` | **Download directory**: galleries downloaded from ExHentai, scanned automatically |
 | `./cache` | **Thumbnail cache** (generated), never written into the galleries |
 
@@ -43,8 +43,8 @@ login only).
 
 If you have several folders of Ehviewer downloads and want them all scanned
 while **new downloads only land in `download_root`**, mount each one into the
-backend container (use `:ro` to be safe) and add the in-container path under
-*Settings → Library roots (read-only)*:
+backend container (use `:ro` when you don't need to delete galleries in it) and
+add the in-container path under *Settings → Library roots*:
 
 ```yaml
     volumes:
@@ -57,14 +57,17 @@ backend container (use `:ro` to be safe) and add the in-container path under
 1. Add a line under `backend.volumes` in `docker-compose.yml` (any host path,
    any in-container path such as `/Ehviewer2`).
 2. Restart the backend: `docker compose up -d backend`.
-3. In *Settings → Library roots (read-only)* add that in-container path (one
+3. In *Settings → Library roots* add that in-container path (one
    per line) and save.
 4. Click **Scan library** to index it (saving settings does not auto-scan).
 
-`library_roots` are read-only: galleries are indexed and tag-synced normally,
-but downloads only ever go to `download_root` and are never written into these
-folders. The container must be able to read the host folder (permissions
-≥ `755`).
+`library_roots` are library roots: galleries are indexed and tag-synced
+normally, but downloads only ever go to `download_root` and are never written
+into these folders. Deleting a gallery **removes its files under these roots
+when the mount is writable**; on a read-only mount the deletion fails and is
+reported in the toast and on the Logs page (the DB row is kept so the next scan
+does not re-import it as a fresh gallery). The container must be able to read
+the host folder (permissions ≥ `755`).
 
 ## Security hardening
 
@@ -108,8 +111,11 @@ and never echoed back.
 ### Non-root runtime
 
 The backend image runs as an unprivileged user (`app`, uid 10001). On startup
-it fixes ownership of `/downloads` and `/gv-cache` and drops privileges;
-`/library` stays read-only.
+it fixes ownership of `/downloads` and `/gv-cache` and drops privileges. To let
+gallery deletion remove files under a library root (e.g. `./library`), make that
+directory writable by the in-container `app` user (host
+`chown -R 10001:10001` or group-write permission); otherwise deletion fails and
+is reported honestly.
 
 ## Upgrading
 

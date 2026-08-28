@@ -30,7 +30,7 @@ docker compose up -d
 
 ## 文档导航
 
-- **[部署](Deployment)** — compose 部署、数据目录、容器名、只读库挂载、安全加固
+- **[部署](Deployment)** — compose 部署、数据目录、容器名、库挂载、安全加固
 - **[使用指南](Usage)** — 浏览、阅读器、标签、下载、收藏夹、日志、设置
 - **[备份与恢复](Backup)** — pg_dump 备份脚本与恢复
 - **[静态加密](Encryption)** — ENCRYPTION_KEY 加密与密钥丢失恢复

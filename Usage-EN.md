@@ -166,8 +166,10 @@ even when checked manually.
 
 ## Settings (`#/settings`)
 
-- **Library roots** (read-only): one filesystem path per line; new downloads
-  are never written here.
+- **Library roots**: one filesystem path per line; new downloads
+  are never written here. Deleting a gallery removes its files under these
+  roots when the mount is writable; on a read-only mount the deletion fails and
+  is reported in the toast and on the Logs page.
 - **Downloads**: root directory, concurrency, image quality (normal/original),
   H@H network, `max_pages`.
 - **Account**: change password (this **revokes every logged-in session**) and

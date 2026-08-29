@@ -25,7 +25,7 @@ manually to revisit it.
   pagination.
 - This page uses **infinite scroll**: the next page (24 galleries by default)
   is appended as you near the bottom; the numbered pager at the bottom stays
-  as a fallback.
+  as a fallback. Your page-size choice is remembered across visits.
 - Click a cover to open the gallery detail page.
 - **Multi-tag filtering (AND)**: clicking a tag in the suggestions, on the
   gallery detail page or in the tag cloud **appends** it to the active filter
@@ -33,11 +33,13 @@ manually to revisit it.
   filter bar above the grid shows each active tag as a removable pill (per-pill
   ×) plus an "AND" badge and a clear-all action; resubmitting the title search
   keeps the current tag filter.
-- **Mixed tag + text search in one box**: type a combo such as `动图 中国` and
-  it is split automatically — Chinese words that map one-to-one onto a tag
-  translation (`动图` → `misc:animated`), `ns:name` syntax (`parody:touhou`)
-  and English tag names (`animated`) become tag filters (AND), the remaining
-  words stay title keywords.
+- **Tag filters are opt-in, never guessed**: while you type, tag suggestions
+  appear under the search box — **clicking a suggestion** adds that tag to the
+  filter (and consumes the clicked word from the query text so it doesn't also
+  act as a title keyword). Tags can also be added with explicit `ns:name`
+  syntax (`parody:touhou`) or from the tag cloud / gallery detail page.
+  Pressing Enter without `ns:name` performs a **title text search only** and
+  never auto-promotes words into tag filters.
 - **Scan library** triggers a filesystem scan: new archives are ingested, and
   galleries that are missing are soft-deleted (they come back after a rescan
   once the directory is restored). The completion Telegram notification
@@ -66,7 +68,8 @@ manually to revisit it.
 
 - Shows metadata (size, adaptive units), tags and page thumbnails.
 - Page thumbnails are paginated, **30 per page by default** (switchable to
-  5/30/50/100/200/500).
+  5/30/50/100/200/500); the choice is remembered and survives the reader
+  round trip.
 - **Click a tag** to jump to the library and **append** it to the active tag
   filter (combine several tags to narrow down).
 - **Start reading** opens the reader (positioned at your last reading spot).

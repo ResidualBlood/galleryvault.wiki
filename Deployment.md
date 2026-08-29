@@ -48,7 +48,9 @@ Docker Hub 上的镜像是 `linux/amd64` 与 `linux/arm64` 双架构 manifest，
 3. 在「设置 → 库根目录」加入该容器内路径（每行一个）并保存。
 4. 点击「扫描库」开始索引（保存设置不会自动触发扫描）。
 
-`library_roots` 是库根：画廊会被索引、标签同步正常，但新下载只会落到 `download_root`，绝不会写入这些目录。删除画廊时**若挂载可写**会一并删除库根下的对应文件；若挂载为只读，删除会失败并在 toast 与日志页提示（DB 行保留，不会被下次扫描当作新画廊重新入库）。容器需能读取宿主目录（权限 ≥ `755`）。
+`library_roots` 是库根：画廊会被索引、标签同步正常，但新下载只会落到 `download_root`，绝不会写入这些目录。删除画廊时**若挂载可写**会一并删除库根下的对应文件；若挂载为只读，删除会失败并在 toast 与日志页提示（DB 行保留，不会被下次扫描当作新画廊重新入库）。
+
+> **权限**：backend 以容器内 `app`（uid 10001）运行，需能读取挂载的宿主目录（≥ 可读即可）。挂载前建议直接 `chown -R 10001:10001 <宿主目录>` 一劳永逸；删除画廊需该目录对 10001 可写（只读挂载时删除会如实失败）。`./db-data` 属 postgres（999），**勿 chown**。
 
 ## 安全加固
 
@@ -72,6 +74,12 @@ Docker Hub 上的镜像是 `linux/amd64` 与 `linux/arm64` 双架构 manifest，
 ### ExHentai cookie（收藏夹/云同步必需）
 
 收藏夹检查、封面抓取、下载都依赖 ExHentai 登录态。cookie 在**首次运行向导**或**设置 → ExHentai** 中配置（`ipb_member_id` / `ipb_pass_hash` / `igneous`，可「测试登录」验证），保存后**加密存库**（依赖上面的 `ENCRYPTION_KEY`），不会回显。
+
+**如何获取这三个 cookie？**
+
+1. 浏览器登录 **e-hentai.org**（需要 e-hentai 账户）→ 按 `F12` → **Application/应用程序 → Storage → Cookies → https://e-hentai.org**，复制 **`ipb_member_id`** 与 **`ipb_pass_hash`** 的值。
+2. 需要访问 **exhentai.org 里站**（未和谐画廊/部分专区）时，再从 `https://exhentai.org` 的 Cookies 复制 **`igneous`**（仅对已获得里站权限的账户存在；只用外站则无需填写）。
+3. 填入设置页并「测试登录」验证。
 
 > 注意：**不要**在 `docker-compose.yml` 里写 `EXHENTAI_COOKIES` 环境变量——设置的单数据源是数据库；环境变量缺失时收藏夹检查会 302 回首页、静默空跑（收藏夹无封面、列表为空），误以为是网络/风控问题。
 

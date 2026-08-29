@@ -66,8 +66,13 @@ normally, but downloads only ever go to `download_root` and are never written
 into these folders. Deleting a gallery **removes its files under these roots
 when the mount is writable**; on a read-only mount the deletion fails and is
 reported in the toast and on the Logs page (the DB row is kept so the next scan
-does not re-import it as a fresh gallery). The container must be able to read
-the host folder (permissions ≥ `755`).
+does not re-import it as a fresh gallery).
+
+> **Permissions**: the backend runs as the in-container `app` user (uid 10001),
+> so the mounted host directories must be readable by it. Before mounting, the
+> cleanest fix is `chown -R 10001:10001 <host-folder>`; deleting galleries also
+> needs the directory to be writable by uid 10001 (on a read-only mount deletion
+> fails honestly). `./db-data` belongs to postgres (999) — **do not chown it**.
 
 ## Security hardening
 
@@ -101,6 +106,17 @@ session. Configure the cookies in the **first-run wizard** or **Settings →
 ExHentai** (`ipb_member_id` / `ipb_pass_hash` / `igneous`, verified with "Test
 login"); they are stored **encrypted in the database** (via `ENCRYPTION_KEY`)
 and never echoed back.
+
+**How to obtain these cookies?**
+
+1. Log in to **e-hentai.org** in your browser (an e-hentai account is required),
+   press `F12` → **Application → Storage → Cookies → https://e-hentai.org**, and
+   copy the values of **`ipb_member_id`** and **`ipb_pass_hash`**.
+2. To access **exhentai.org** (the "里站": unhidden galleries / restricted
+   areas), also copy **`igneous`** from the Cookies of `https://exhentai.org` in
+   a session that has exhentai access — this cookie only exists for accounts
+   granted access; skip it if you only use the public mirror.
+3. Enter them in Settings and verify with *Test login*.
 
 > Note: **do not** set an `EXHENTAI_COOKIES` environment variable in
 > `docker-compose.yml` — the database is the single source of truth for

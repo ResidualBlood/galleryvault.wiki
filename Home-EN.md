@@ -98,7 +98,9 @@ Other formats:
 - **ExHentai integration** — metadata/category/tags via your own cookies, HTTP
   or SOCKS5 proxy.
 - **Download manager** — concurrent page downloads, live progress, resumable
-  retries, `max_pages`, cancel and bulk retry.
+  retries, `max_pages`, cancel and bulk retry. Image URLs are resolved lazily
+  per page (fresh keystamp) so long galleries keep downloading even when a
+  pre-signed URL would have expired mid-run.
 - **Favorites monitor** — watches the ten ExHentai favorite folders,
   auto-downloads missing galleries, metadata cache reused by scans, duplicate
   scan with ignore/restore.

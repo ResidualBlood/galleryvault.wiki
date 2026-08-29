@@ -6,9 +6,6 @@ into a searchable web library, and can optionally sync tags and metadata from
 ExHentai, download galleries, monitor favorite folders, and translate every tag.
 The interface is available in English and Chinese (中文).
 
-> The wiki pages below are currently written in Chinese; this page gives an
-> English overview and points to the right page for each topic.
-
 ## Quick start
 
 ```bash

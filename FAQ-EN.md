@@ -168,5 +168,8 @@ Settings → Downloads → **Title display**: `japanese` (default, Japanese titl
 preferred) / `english` / `directory` (folder name). The library, browse,
 gallery detail, favorites (including cloud-only items), favorites-duplicates
 and the duplicate-copies page all show the title according to this setting.
-Downloaded folder names stay fixed at `gid-<japanese title>` (mirroring
-Ehviewer) and are not affected.
+Downloaded folder names are **not** affected by it — they follow the separate
+**Download title** setting in the same Downloads group: `japanese` (default,
+`gid-<japanese title>`) or `english` (`gid-<english title>`). Existing
+download folders are reused as-is; switching the setting never renames or
+re-downloads them.

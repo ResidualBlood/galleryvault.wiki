@@ -115,3 +115,37 @@ The gallery library uses **infinite scroll** (24 galleries per page, more as
 you scroll; page size selectable at the bottom). Favorite folders and the tag
 browse page use numbered pagination with a 25-per-page default. If you still
 see an old layout, hard-refresh (Ctrl+Shift+R) to load the new `assets/app.js`.
+
+## How do I search by several tags at once?
+
+Clicking a tag in the suggestions, on the gallery detail page or in the tag
+cloud **appends** it to the active filter (all selected tags must match — AND),
+instead of replacing it. The bar above the grid shows each active tag as a
+removable pill (per-pill ×, an `AND` badge and a clear-all action); resubmitting
+the title search keeps the current tag filter.
+
+You can also type a mixed query in the box: e.g. `动图 中国` is split
+automatically — `动图` is recognized as the tag `animated` (one-to-one Chinese
+translation lookup) and combined (AND) with the keyword `中国`. `ns:name`
+syntax (`parody:touhou`) and English tag names (`animated`) work too.
+
+## How do I jump to the original gallery on ExHentai?
+
+The gallery detail page has an **Open on ExHentai** button next to *Start
+reading* that opens `{base_url}/g/{gid}/{token}/` in a new tab (your browser
+must be logged in to EH); it is hidden for local galleries without a token. The
+base URL is chosen in Settings (里站 / 外站 / custom).
+
+## Will ExHentai-only galleries be misdeleted when I use the public mirror?
+
+No. A gallery that only ExHentai exposes returns the same 404 as a deleted one
+on `e-hentai.org`, but it is **not** treated as deleted: tag sync is *paused*
+and the category stays untouched. Switching the base URL back to `exhentai.org`
+in Settings **resumes** the sync automatically.
+
+## How do I set the base URL (里站 / 外站)?
+
+Settings → ExHentai → Base URL is a dropdown: `exhentai.org` (里站, full
+functionality) / `e-hentai.org` (外站, some ExHentai-only galleries are not
+visible) / Custom (proxy subdomain). The change takes effect **immediately**,
+no restart needed.

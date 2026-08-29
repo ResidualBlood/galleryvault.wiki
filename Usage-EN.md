@@ -10,8 +10,9 @@ login flow lands on `#/welcome`, a three-step wizard:
 
 1. **Change the default password** — replace the built-in `p1a2s3s4` with a
    strong password of your own (required; you can also do it from Settings).
-2. **Connect ExHentai** — enter the base URL and the `ipb_member_id` /
-   `ipb_pass_hash` / `igneous` cookies, with a *Test login* button. (optional)
+2. **Connect ExHentai** — pick the base URL (ExHentai 里站 / E-Hentai 外站 /
+   Custom proxy subdomain) and fill in the `ipb_member_id` / `ipb_pass_hash` /
+   `igneous` cookies, with a *Test login* button. (optional)
 3. **Fill your library** — *Scan library* or *Check all folders*. (optional)
 
 Completed steps get a ✓; **Finish setup** enters the app. On an already
@@ -69,6 +70,10 @@ manually to revisit it.
 - **Click a tag** to jump to the library and **append** it to the active tag
   filter (combine several tags to narrow down).
 - **Start reading** opens the reader (positioned at your last reading spot).
+- **Open on ExHentai**: opens the corresponding gallery page on ExHentai in a
+  new tab. The link is built from the configured base URL
+  (`{base}/g/{gid}/{token}/`); your browser must be logged in to EH. Not shown
+  for local galleries without a token.
 - **Sync tags**: pulls that gallery's tags/metadata from ExHentai, or reuses
   the favorites cache when available (no network).
 - The favorite folders the gallery belongs to are shown as badges, with an

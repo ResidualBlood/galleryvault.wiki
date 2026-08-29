@@ -233,6 +233,12 @@ additions again.
   wall-clock budget, or once it averages below the minimum throughput after the
   warm-up window, and is retried with backoff instead of holding the whole
   gallery hostage.
+- **Title display** (in the Downloads group): `japanese` (default, Japanese
+  title preferred) / `english` / `directory` (folder name). The library,
+  browse, gallery detail, favorites (including cloud-only items),
+  favorites-duplicates and duplicate-copies pages all show titles according to
+  this setting; downloaded folder names stay `gid-<japanese title>` and are
+  unaffected.
 - **Account**: change password (this **revokes every logged-in session**) and
   toggle *Require login*.
 - **ExHentai**: base URL and `ipb_member_id` / `ipb_pass_hash` / `igneous`

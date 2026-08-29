@@ -89,3 +89,9 @@ docker logs galleryvault-backend --since 6h | grep -E "download task failed|page
 ## 里站 / 外站 Base URL 怎么设置？
 
 设置 → ExHentai → Base URL 为下拉选择：`exhentai.org`（里站，功能完整）/ `e-hentai.org`（外站，部分里站专属画廊不可见）/ 自定义（代理子域）。保存**立即生效**，无需重启。
+
+选「自定义」后下方会出现网址输入框（用于代理子域，如 `https://proxy.exhentai.org`）；仅允许 `exhentai.org` / `e-hentai.org` 及其子域，填入其他域名会保存失败。
+
+## 标题显示设置对哪些页面生效？
+
+设置 → 下载 → **标题显示**：`japanese`（默认，日文标题优先）/ `english`（英文标题优先）/ `directory`（目录名）。画廊库、浏览、画廊详情、收藏夹（含纯云端项）、收藏夹查重与重复副本去重页都会跟随该设置显示标题；下载目录的文件命名固定为 `gid-日文标题`（模拟 Ehviewer），不随此设置变化。

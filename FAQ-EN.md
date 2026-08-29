@@ -157,3 +157,16 @@ Settings → ExHentai → Base URL is a dropdown: `exhentai.org` (里站, full
 functionality) / `e-hentai.org` (外站, some ExHentai-only galleries are not
 visible) / Custom (proxy subdomain). The change takes effect **immediately**,
 no restart needed.
+
+Choosing **Custom** reveals a URL input (for a proxy subdomain such as
+`https://proxy.exhentai.org`); only `exhentai.org` / `e-hentai.org` and their
+subdomains are accepted — saving any other host fails.
+
+## Which pages honour the title-display setting?
+
+Settings → Downloads → **Title display**: `japanese` (default, Japanese title
+preferred) / `english` / `directory` (folder name). The library, browse,
+gallery detail, favorites (including cloud-only items), favorites-duplicates
+and the duplicate-copies page all show the title according to this setting.
+Downloaded folder names stay fixed at `gid-<japanese title>` (mirroring
+Ehviewer) and are not affected.

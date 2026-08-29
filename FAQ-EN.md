@@ -129,6 +129,14 @@ automatically — `动图` is recognized as the tag `animated` (one-to-one Chine
 translation lookup) and combined (AND) with the keyword `中国`. `ns:name`
 syntax (`parody:touhou`) and English tag names (`animated`) work too.
 
+## Does my search filter survive reading and coming back?
+
+Yes. When you open a gallery from a **searched library** (including tag
+filters), the search context is kept throughout the **reader** — no matter how
+you page (arrows / space / click / thumbnail links / auto-advance to the next
+gallery) — so the back-to-details and back-to-library links still carry the
+active query and tag filter, and you never land on an unfiltered library.
+
 ## How do I jump to the original gallery on ExHentai?
 
 The gallery detail page has an **Open on ExHentai** button next to *Start

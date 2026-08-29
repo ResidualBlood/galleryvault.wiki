@@ -90,6 +90,11 @@ manually to revisit it.
 - Preloads the next three pages, so paging is instant.
 - The progress bar shows `page / total · size` (adaptive B/KB/MB/GB).
 - Reading position is saved automatically.
+- Galleries opened from a **searched library keep the search context throughout
+  the reader**: after paging (arrows / space / click / thumbnail links /
+  auto-advance to the next gallery) the back-to-details and back-to-library
+  links still carry the active search query and tag filter, so you never land
+  back on an unfiltered library.
 
 ## Tags (`#/tags`)
 

@@ -92,6 +92,12 @@ manually to revisit it.
   list auto-refreshes every 2 seconds.
 - **Retries are resumable**: only the missing/failed pages are fetched; pages
   already on disk are skipped.
+- **Failures self-heal**: a transient error (image timeout, ExHentai challenge,
+  throttled H@H node) re-queues the task automatically with an **exponential
+  backoff** (30s → 2m → 8m → 30m → 1h → … up to 6h), retried up to 10 times
+  before the task is marked `failed`; a periodic sweep also re-activates older
+  `failed` tasks that still have retry budget left, so the manual retry button
+  is rarely needed.
 - Waiting/downloading tasks can be **cancelled**; failed/cancelled/successful
   tasks can be **retried** (individually or in bulk with checkboxes).
 - **A finished download is ingested into the index immediately** — the gallery

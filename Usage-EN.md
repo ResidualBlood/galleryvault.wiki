@@ -90,6 +90,13 @@ manually to revisit it.
 - Preloads the next three pages, so paging is instant.
 - The progress bar shows `page / total · size` (adaptive B/KB/MB/GB).
 - Reading position is saved automatically.
+- **The fullscreen button (or the `F` key) enters image-only fullscreen**: only
+  the page image fills the screen (proportions kept, `object-fit: contain`,
+  black background), and the toolbar and page navigation are hidden. While
+  fullscreen, paging (arrows / space / click) swaps the image in place and
+  **keeps fullscreen active**; paging past the last page or back to the first
+  exits fullscreen first. `Esc` exits and restores the previous fit mode,
+  syncing the URL to the current page.
 - Galleries opened from a **searched library keep the search context throughout
   the reader**: after paging (arrows / space / click / thumbnail links /
   auto-advance to the next gallery) the back-to-details and back-to-library

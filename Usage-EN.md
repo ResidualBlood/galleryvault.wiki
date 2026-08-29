@@ -99,6 +99,9 @@ manually to revisit it.
 - Streams one page at a time. Page with **←/→ arrows**, **space** or **click**.
 - **Advances to the next gallery after the last page**.
 - Preloads the next three pages, so paging is instant.
+- **Page images are browser-cached for an hour**: going back a page or
+  re-reading a gallery reuses the browser cache instead of downloading again;
+  thumbnails are cached for 24 h.
 - The progress bar shows `page / total · size` (adaptive B/KB/MB/GB).
 - Reading position is saved automatically.
 - **The fullscreen button (or the `F` key) enters image-only fullscreen**: only

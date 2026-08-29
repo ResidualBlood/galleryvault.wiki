@@ -192,12 +192,16 @@ additions again.
   are never written here. Deleting a gallery removes its files under these
   roots when the mount is writable; on a read-only mount the deletion fails and
   is reported in the toast and on the Logs page.
-- **Downloads**: root directory, concurrency, image quality (normal/original),
-  H@H network, `max_pages`. Slow-H@H-node watchdogs: **image max time**
-  (seconds), **image slow warmup** (seconds) and **image min speed** (KB/s) — a
-  single image is aborted once it exceeds the total wall-clock budget, or once
-  it averages below the minimum throughput after the warm-up window, and is
-  retried with backoff instead of holding the whole gallery hostage.
+- **Downloads**: root directory, concurrent galleries, **pages in parallel per
+  gallery** (default 4 — H@H nodes cap concurrent connections per source IP, so
+  values much above 4-6 trip the cap and cause connection errors on lossy
+  lines; keep it low for stability, raise it only on a clean line), image
+  quality (normal/original), H@H network, `max_pages`. Slow-H@H-node watchdogs:
+  **image max time** (seconds), **image slow warmup** (seconds) and **image min
+  speed** (KB/s) — a single image is aborted once it exceeds the total
+  wall-clock budget, or once it averages below the minimum throughput after the
+  warm-up window, and is retried with backoff instead of holding the whole
+  gallery hostage.
 - **Account**: change password (this **revokes every logged-in session**) and
   toggle *Require login*.
 - **ExHentai**: base URL and `ipb_member_id` / `ipb_pass_hash` / `igneous`

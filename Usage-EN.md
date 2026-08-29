@@ -40,6 +40,10 @@ manually to revisit it.
   syntax (`parody:touhou`) or from the tag cloud / gallery detail page.
   Pressing Enter without `ns:name` performs a **title text search only** and
   never auto-promotes words into tag filters.
+- **Multi-word search ANDs each word**: the title query splits on whitespace
+  and every word must appear (each as an independent substring, order- and
+  position-independent), so `mimu gif` matches any title containing both
+  mimu and gif. Single-word and CJK-sentence searches behave as before.
 - **Scan library** triggers a filesystem scan: new archives are ingested, and
   galleries that are missing are soft-deleted (they come back after a rescan
   once the directory is restored). The completion Telegram notification
@@ -70,6 +74,10 @@ manually to revisit it.
 - Page thumbnails are paginated, **30 per page by default** (switchable to
   5/30/50/100/200/500); the choice is remembered and survives the reader
   round trip.
+- **Thumbnails open at your reading position**: without an explicit `?page=`,
+  the pager starts on the page containing your last reading progress (so
+  returning from the reader lands near where you were); an explicit `?page=`
+  always wins.
 - **Click a tag** to jump to the library and **append** it to the active tag
   filter (combine several tags to narrow down).
 - **Start reading** opens the reader (positioned at your last reading spot).

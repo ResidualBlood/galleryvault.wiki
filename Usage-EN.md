@@ -32,6 +32,11 @@ manually to revisit it.
   filter bar above the grid shows each active tag as a removable pill (per-pill
   ×) plus an "AND" badge and a clear-all action; resubmitting the title search
   keeps the current tag filter.
+- **Mixed tag + text search in one box**: type a combo such as `动图 中国` and
+  it is split automatically — Chinese words that map one-to-one onto a tag
+  translation (`动图` → `misc:animated`), `ns:name` syntax (`parody:touhou`)
+  and English tag names (`animated`) become tag filters (AND), the remaining
+  words stay title keywords.
 - **Scan library** triggers a filesystem scan: new archives are ingested, and
   galleries that are missing are soft-deleted (they come back after a rescan
   once the directory is restored). The completion Telegram notification

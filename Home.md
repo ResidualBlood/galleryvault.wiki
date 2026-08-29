@@ -70,3 +70,5 @@ docker compose up -d
 ## License
 
 [MIT](https://github.com/ResidualBlood/galleryvault/blob/main/LICENSE)。
+
+<!-- sync-wiki test -->

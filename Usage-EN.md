@@ -76,6 +76,10 @@ manually to revisit it.
   for local galleries without a token.
 - **Sync tags**: pulls that gallery's tags/metadata from ExHentai, or reuses
   the favorites cache when available (no network).
+- With the **public mirror (e-hentai.org)** configured, ExHentai-only galleries
+  *pause* tag sync instead of being misclassified as deleted (their category is
+  untouched) and resume automatically once Settings switch back to
+  `exhentai.org`.
 - The favorite folders the gallery belongs to are shown as badges, with an
   **Unfavorite** button.
 

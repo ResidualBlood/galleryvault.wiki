@@ -152,11 +152,23 @@ curl -b cookies.txt -X POST http://localhost:8001/api/downloads \
 | GET | `/api/favorites/duplicates/ignored` | List the currently ignored duplicate groups (each with `key`, `title`, `items`) so they can be restored. |
 | GET | `/api/galleries/{identifier}/favorite` | Which favorite folders a gallery is in: `{gid, favorite: bool, favcats: [...]}`.
 
+## Gallery updates (re-uploaded versions)
+
+| Method | Path | Description |
+| ------ | ---- | ----------- |
+| GET | `/api/updates` | Re-upload tracking. Query `page`, `page_size`, `state` (`active` = everything except ignored, `all`, `pending`, `downloading`, `failed`, `ignored`). Each row: `id`, `gallery_id` (old local copy), `old_gid`, `new_gid`, `title`, `favcat`, `favcat_name`, `status` (`pending`/`downloading`/`failed`/`ignored`), `error_message`, `detected_at`, `updated_at`, `cover_url`. Detection: a local gallery whose gid is not in any favorite folder but whose normalized title matches a favorite item. |
+| POST | `/api/updates/scan` | `202` – trigger a detection scan now (also runs automatically after every favorites check). |
+| GET | `/api/updates/status` | Detection/update status: `{detecting, last_detected_at, last_run, last_error, last_found, counts: {pending, downloading, failed, ignored}}`. |
+| POST | `/api/updates/update` | Body `{ids: [...]}` – `202`; enqueues the new-gid download for each pending row (`{started, skipped}`). When the download finishes, the old local copy is deleted (files + row, cascade-deleting the update row). |
+| POST | `/api/updates/ignore` | Body `{ids: [...]}` – mark rows ignored (hidden from the active list, restorable). |
+| POST | `/api/updates/unignore` | Body `{ids: [...]}` – restore ignored rows to `pending`. |
+| GET | `/api/updates/ignored` | Paginated list of currently ignored rows (for the restore page). |
+
 ## Galleries (local library)
 
 | Method | Path | Description |
 | ------ | ---- | ----------- |
-| GET | `/api/galleries` | Search/browse. Query: `page`, `page_size`, `q`, `tags` (csv `ns:name`), `tag_mode` (and/or), `tag_match` (exact/fuzzy), `category` (`doujinshi`, `manga`, `artistcg`, `gamecg`, `western`, `non-h`, `image_set`, `cosplay`, `asianporn`, `misc`, `deleted`). `q` supports **smart parsing**: whitespace-separated tokens that are `ns:name` syntax, a Chinese word mapping one-to-one onto a tag translation, or an exact tag name are promoted to tag filters (AND with any explicit `tags`), the rest stays a title keyword; the response carries the normalized `q`/`tags` plus a `resolved` flag. `misc` is the generic bucket — it also holds what used to be `other`; galleries deleted from ExHentai (or without usable coordinates) live under `deleted`. |
+| GET | `/api/galleries` | Search/browse. Query: `page`, `page_size`, `q`, `tags` (csv `ns:name`), `tag_mode` (and/or), `tag_match` (exact/fuzzy), `category` (`doujinshi`, `manga`, `artistcg`, `gamecg`, `western`, `non-h`, `image_set`, `cosplay`, `asianporn`, `misc`, `deleted`, or pseudo-category `__not_fav__` for local galleries not in any favorite folder). `q` supports **smart parsing**: whitespace-separated tokens that are `ns:name` syntax, a Chinese word mapping one-to-one onto a tag translation, or an exact tag name are promoted to tag filters (AND with any explicit `tags`), the rest stays a title keyword; the response carries the normalized `q`/`tags` plus a `resolved` flag. `misc` is the generic bucket — it also holds what used to be `other`; galleries deleted from ExHentai (or without usable coordinates) live under `deleted`. |
 | GET | `/api/galleries/random` | `{id}` of a random non-expunged gallery (`404` when empty). |
 | GET | `/api/galleries/{identifier}/next` | `{id}` of the next non-expunged gallery (ascending by id) — used by the reader to advance past the last page (`404` when none). |
 | GET | `/api/galleries/{identifier}` | Metadata (`file_size` included), page list, tags (each with Chinese `display` when available), `spider_info`, and `eh_url` (deep link `{base_url}/g/{gid}/{token}/` built from the configured base URL; empty for local galleries without a token). `identifier` may be the DB `id` or the ExHentai `gid`. |

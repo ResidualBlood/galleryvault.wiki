@@ -221,22 +221,6 @@
             }
           },
           {
-            "name": "exclude_tags",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Exclude Tags"
-            }
-          },
-          {
             "name": "tag_mode",
             "in": "query",
             "required": false,
@@ -271,80 +255,6 @@
               ],
               "title": "Category"
             }
-          },
-          {
-            "name": "order_by",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "id_desc",
-              "title": "Order By"
-            }
-          },
-          {
-            "name": "read_status",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Read Status"
-            }
-          },
-          {
-            "name": "min_rating",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Min Rating"
-            }
-          },
-          {
-            "name": "page_min",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Page Min"
-            }
-          },
-          {
-            "name": "page_max",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Page Max"
-            }
           }
         ],
         "responses": {
@@ -356,242 +266,6 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response List Galleries Api Galleries Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/galleries/trash": {
-      "get": {
-        "summary": "List Trash",
-        "operationId": "list_trash_api_galleries_trash_get",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "default": 1,
-              "title": "Page"
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "default": 24,
-              "title": "Page Size"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response List Trash Api Galleries Trash Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/galleries/expunged": {
-      "get": {
-        "summary": "List Expunged",
-        "operationId": "list_expunged_api_galleries_expunged_get",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "default": 1,
-              "title": "Page"
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "default": 24,
-              "title": "Page Size"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response List Expunged Api Galleries Expunged Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/galleries/integrity": {
-      "get": {
-        "summary": "List Integrity",
-        "operationId": "list_integrity_api_galleries_integrity_get",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "default": 1,
-              "title": "Page"
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "default": 24,
-              "title": "Page Size"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response List Integrity Api Galleries Integrity Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/galleries/restore": {
-      "post": {
-        "summary": "Restore Galleries",
-        "operationId": "restore_galleries_api_galleries_restore_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BulkDeleteRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Restore Galleries Api Galleries Restore Post"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/galleries/purge": {
-      "post": {
-        "summary": "Purge Galleries",
-        "operationId": "purge_galleries_api_galleries_purge_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BulkDeleteRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Purge Galleries Api Galleries Purge Post"
                 }
               }
             }
@@ -875,7 +549,6 @@
       },
       "post": {
         "summary": "Toggle Gallery Favorite",
-        "description": "Deprecated: prefer POST /api/favorites/add for single/batch adds.\n\nKept for backward compat (single gallery toggle). Batch adds MUST use\n/api/favorites/add which batches via successful_gids and respects cloud\nsuccess before writing favorite_items.",
         "operationId": "toggle_gallery_favorite_api_galleries__identifier__favorite_post",
         "parameters": [
           {
@@ -1794,26 +1467,6 @@
         }
       }
     },
-    "/api/settings/cookie-health": {
-      "get": {
-        "summary": "Settings Cookie Health",
-        "operationId": "settings_cookie_health_api_settings_cookie_health_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Settings Cookie Health Api Settings Cookie Health Get"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/settings/exhentai/test": {
       "post": {
         "summary": "Settings Test Exhentai",
@@ -2022,32 +1675,6 @@
               "type": "string",
               "default": "all",
               "title": "State"
-            }
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Q"
-            }
-          },
-          {
-            "name": "order_by",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "last_seen_desc",
-              "title": "Order By"
             }
           }
         ],
@@ -2283,46 +1910,6 @@
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Favorites Move Api Favorites Move Post"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/favorites/add": {
-      "post": {
-        "summary": "Favorites Add",
-        "operationId": "favorites_add_api_favorites_add_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/FavoritesAddRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Favorites Add Api Favorites Add Post"
                 }
               }
             }
@@ -3020,87 +2607,6 @@
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Telegram Test Api Telegram Test Post"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/pause": {
-      "get": {
-        "summary": "Get Pause",
-        "operationId": "get_pause_api_pause_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Get Pause Api Pause Get"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "summary": "Set Pause",
-        "operationId": "set_pause_api_pause_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "additionalProperties": true,
-                "type": "object",
-                "title": "Body"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Set Pause Api Pause Post"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/quota": {
-      "get": {
-        "summary": "Get Quota",
-        "description": "Cached GP balance + Image Limits (low-frequency, 30 min TTL).",
-        "operationId": "get_quota_api_quota_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Get Quota Api Quota Get"
                 }
               }
             }
@@ -4106,54 +3612,6 @@
         "type": "object",
         "title": "FavoriteCategoryRequest"
       },
-      "FavoritesAddRequest": {
-        "properties": {
-          "gid": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Gid"
-          },
-          "token": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Token"
-          },
-          "target_favcat": {
-            "type": "integer",
-            "maximum": 9.0,
-            "minimum": 0.0,
-            "title": "Target Favcat",
-            "default": 0
-          },
-          "note": {
-            "type": "string",
-            "title": "Note",
-            "default": ""
-          },
-          "items": {
-            "items": {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            "type": "array",
-            "title": "Items"
-          }
-        },
-        "type": "object",
-        "title": "FavoritesAddRequest"
-      },
       "FavoritesMoveRequest": {
         "properties": {
           "gids": {
@@ -4400,39 +3858,6 @@
               }
             ],
             "title": "Max Posted At"
-          },
-          "read_status": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Read Status"
-          },
-          "order_by": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Order By"
-          },
-          "exclude_tags": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Exclude Tags"
           }
         },
         "type": "object",
@@ -4969,17 +4394,6 @@
               }
             ],
             "title": "Tag Translation Update Interval Minutes"
-          },
-          "global_paused": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Global Paused"
           }
         },
         "type": "object",

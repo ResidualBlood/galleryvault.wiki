@@ -1,33 +1,33 @@
 # Development Guide
 
-This document explains how GalleryVault is structured. The project is split
-into **two independent git repositories**: this backend (JSON API + PostgreSQL)
-and the [`galleryvault-frontend`](../frontend) repo (a static SPA served by
-nginx). This file covers the backend.
+This document explains how GalleryVault is structured. The project is organized
+as a **monorepo** containing the backend (`backend/`: FastAPI JSON API + PostgreSQL),
+the frontend (`frontend/`: vanilla-JS static SPA served by nginx), and documentation.
+This file covers the backend.
 
 ## Architecture overview
 
 ```
-Browser ── :8000 ──▶ nginx (frontend repo: static SPA, proxies /api,/login,/logout)
+Browser ── :8000 ──▶ nginx (frontend/: static SPA, proxies /api,/login,/logout)
                           │
-Browser ── :8001 ──▶ FastAPI app (galleryvault/app/main.py + app/routers)  ──▶ PostgreSQL
+Browser ── :8001 ──▶ FastAPI app (backend/galleryvault/app/main.py + routers) ──▶ PostgreSQL
                           │
                     /api/* JSON routes (galleryvault.app.routers)
 ```
 
-- **Frontend** (`galleryvault-frontend` repo) is a build-free vanilla-JS SPA
-  served by nginx on port 8000. nginx reverse-proxies `/api`, `/login` and
-  `/logout` to the backend service (`http://backend:8001`).
-- **Backend** (this repo) is a **pure JSON API** on port 8001 (container
-  port 8000): no HTML pages, no static files.
-- **Database**: PostgreSQL 16 runs alongside the backend in the same
+- **Frontend** (`frontend/`) is a build-free vanilla-JS SPA served by nginx on
+  port 8000. nginx reverse-proxies `/api`, `/login` and `/logout` to the backend
+  service (`http://backend:8001`).
+- **Backend** (`backend/`) is a **pure JSON API** on port 8001 (container
+  port 8001): no HTML pages, no static files.
+- **Database**: PostgreSQL 16 runs alongside the backend in the root
   `docker-compose.yml`; its data persists in `./db-data` (next to the compose
   file).
 
 Key points:
 
-- **Authentication is cookie-based.** The `authentication` middleware
-  (`galleryvault/app/main.py`) returns `401` JSON for unauthenticated `/api/*`
+- **Authentication is cookie-based.** The `auth_and_csrf_middleware`
+  (`galleryvault/app/middleware.py`) returns `401` JSON for unauthenticated `/api/*`
   requests; the SPA detects the `401` and shows the login form. Login is
   performed by `POST /login` (form-encoded) which sets the session cookie, and
   `POST /logout` clears it. `/healthz`, `/metrics`, `/login`, `/logout` are
@@ -47,46 +47,62 @@ Key points:
 ## Project layout
 
 ```
-backend/  (this git repository)
-galleryvault/
-  app/
-    main.py            # FastAPI assembly: lifespan, middleware, shared task state,
-                       #   background workers, auth routes
-    routers/           # route handlers split by domain
-      core.py tasks.py settings.py downloads.py favorites.py galleries.py tags.py
-  api/                 # package note; authoritative reference is docs/API.md
-  auth/                # password hashing + session cookies
-  config.py            # Settings model + DB persistence
-  db/                  # SQLAlchemy models, repositories, session
-  logging.py           # structured log formatter
-  observability.py     # request-id middleware + /metrics counters
-  secrets.py           # at-rest encryption (ENCRYPTION_KEY)
-  scanners/            # ehviewer / zip / rar / folder scanners + registry
-  services/
-    downloader.py      # ExHentai download engine (concurrent pages, resume, max_pages, cancel)
-    eh_client.py       # ExHentai HTML scraper (httpx) + GalleryGoneError + favorites paging/sizes
-    favorites.py       # favorite-folder monitor + download queue (check-only when disabled)
-    ingest.py          # metadata ingestion from scan results
-    library.py         # filesystem scanning / expiry
-    tag_sync.py        # per-gallery tag & category sync, category backfill
-    tag_translation.py # EhTagTranslation database loading + translation lookups
-    telegram.py        # TelegramNotifier (async client)
-    telegram_bot.py    # long-poll bot for incoming commands
-    thumbnails.py      # static JPEG thumbnail generation + on-disk cache
-alembic/               # database migrations (0001..0014)
-tests/                 # pytest suite
-docs/                  # this guide, API.md
-Dockerfile
-docker-compose.yml     # frontend (:8000) + backend (:8001) + db (./db-data)
-pyproject.toml
+galleryvault/          # Monorepo root
+backend/
+  galleryvault/
+    app/
+      main.py          # FastAPI application factory and assembly (<=100 lines)
+      state.py         # AppState runtime container and service factories
+      middleware.py    # Authentication and CSRF protection middleware
+      lifespan.py      # Lifespan startup/shutdown and background workers
+      dependencies.py  # FastAPI dependencies and injection helpers
+      routers/         # route handlers split by domain
+        core.py tasks.py settings.py downloads.py favorites.py galleries.py tags.py
+    auth.py            # password hashing + session cookies
+    config.py          # Settings model + DB persistence
+    db/                # SQLAlchemy models, repositories, session
+    logging.py         # structured log formatter
+    observability.py   # request-id middleware + /metrics counters
+    secrets.py         # at-rest encryption (ENCRYPTION_KEY)
+    scanners/          # ehviewer / zip / rar / folder scanners + registry
+    services/
+      downloader.py    # ExHentai download engine (concurrent pages, resume, max_pages, cancel)
+      eh_client.py     # ExHentai HTML scraper (httpx) + GalleryGoneError + favorites paging/sizes
+      favorites.py     # favorite-folder monitor + download queue (check-only when disabled)
+      ingest.py        # metadata ingestion from scan results
+      library.py       # filesystem scanning / expiry
+      tag_sync.py      # per-gallery tag & category sync, category backfill
+      tag_translation.py # EhTagTranslation database loading + translation lookups
+      telegram.py      # TelegramNotifier (async client)
+      telegram_bot.py  # long-poll bot for incoming commands
+      thumbnails.py    # static JPEG thumbnail generation + on-disk cache
+  alembic/             # database migrations (0001..0025)
+  tests/               # pytest suite
+  docs/                # this guide, API.md, openapi.json
+  Dockerfile
+  pyproject.toml
+  requirements.txt
 
-frontend/  (separate git repository, sibling directory)
-index.html             # SPA shell (hash-routed)
-assets/
-  app.js               # vanilla-JS SPA (no build step, no CDN dependency)
-  styles.css
-nginx.conf             # static serving + /api proxy to backend:8000
-Dockerfile
+frontend/
+  index.html           # SPA shell (hash-routed)
+  assets/
+    app.js             # vanilla-JS SPA bootstrap
+    components.js      # reusable UI components
+    core.js            # router & API client
+    events.js          # global events & shortcuts
+    i18n.js            # localization loader
+    locales/           # translation dictionary files (en.js, zh.js)
+    state.js           # reactive state management
+    styles.css         # CSS tokens & styles
+    utils.js           # helper functions
+    views/             # modular view modules
+  nginx.conf           # static serving + /api proxy to backend:8001
+  Dockerfile
+
+docs/wiki/             # Canonical bilingual wiki docs
+docs-site/             # VitePress documentation site
+docker-compose.yml     # Production compose
+docker-compose.dev.yml # Development hot-reload compose
 ```
 
 The frontend is intentionally **build-free**: `app.js` is plain ES2020 and
@@ -98,6 +114,7 @@ project free of any Node toolchain and works fully offline.
 1. Create a virtualenv with Python 3.12 and install:
 
    ```bash
+   cd backend
    python -m venv .venv && source .venv/bin/activate
    pip install -e ".[dev]"
    ```
@@ -287,18 +304,31 @@ curl -L https://github.com/EhTagTranslation/Database/releases/latest/download/db
 #     TAG_TRANSLATIONS_FILE: /app/tag_translations.json
 #   volumes:
 #     - ./tag_translations.json:/app/tag_translations.json:ro
-docker-compose up -d app
+docker compose up -d backend
 ```
 
 You can confirm loading in the container logs:
 `docker logs galleryvault-backend | grep "tag translations"`.
 
+## Local Development
+
+For zero-build development with live reloading for both frontend and backend:
+
+```bash
+cd galleryvault  # meta repository root
+docker compose -f docker-compose.dev.yml up -d --build
+```
+
+- Frontend static assets are mounted live (`../frontend/assets`), browser refresh updates instantly;
+- Backend runs with `uvicorn --reload --reload-dir /app/galleryvault --proxy-headers --forwarded-allow-ips="172.16.0.0/12,127.0.0.1"` (proxy flags ensure real client IP is resolved behind nginx for rate limiting and logging);
+- Development database runs isolated on `./db-data-dev`; host data directories `./library`, `./downloads`, and `./cache` are mapped locally.
+
 ## Conventions
 
 - Keep route handlers in `galleryvault/app/routers/` (one module per domain).
-  Handlers reference the shared state / helpers on `galleryvault.app.main`
-  via `main.X` at call time — that keeps `monkeypatch.setattr(main, ...)` in
-  the tests working. Each handler is a plain `async def`.
+  Handlers reference state via `app_state` or FastAPI `Depends` providers.
+  Production code directly imports source modules; tests use dependency overrides or `app_state`.
+  Each handler is a plain `async def`.
 - All errors returned to the client are `HTTPException` (or `_db_error` for
   SQLAlchemy failures). Never leak raw exception text – secrets/cookies are
   already scrubbed in `logging.py`.

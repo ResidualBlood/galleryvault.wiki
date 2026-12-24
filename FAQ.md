@@ -127,20 +127,20 @@
 - **规范**：系统限制基础文件名 ≤ 243 字节，目录名 ≤ 247 字节。格式限制与命名规范参见 **[客户端格式与元数据规范 → CBZ / CBR 归档包与规范](Compatibility#格式降级与容错处理)**。
 - **修复命令**：历史归档文件名对齐使用仓库根脚本（未打入容器镜像）：
   ```bash
-  python scripts/repair_cbz_filenames.py --target-dir /path/to/archive --dry-run
-  python scripts/repair_cbz_filenames.py --target-dir /path/to/archive
+  python scripts/repair_cbz_filenames.py --dry-run
+  python scripts/repair_cbz_filenames.py --execute
   ```
   完整参数与执行说明参见 **[部署指南 → 运维工具与离线修复脚本速查](Deployment#运维工具与离线修复脚本速查)**。
 
 ### 6. 本地画廊或冷库 CBZ 存在前导 GID 冗余污染如何批量清洗与修复？
 - **原因**：外部工具导出或迁移产生 `[12345] 12345-标题` 等重复前缀，导致标题与索引识别异常。
-- **处理**：使用 `repair_cold_archives.py` 清洗前缀并通过官方 GData 接口重构 `.galleryvault.json` 索引：
+- **处理**：使用 `repair_cold_archives.py` 清洗数据库里的标题（优先用缓存的元数据，缺的查官方 GData 接口），并给文件和目录改名。画廊里的 `.galleryvault.json` 不会改写：
   ```bash
   # 演练预览
-  docker compose exec backend python /app/galleryvault/scripts/repair_cold_archives.py --archive-dir /archive --dry-run
+  docker compose exec backend python /app/galleryvault/scripts/repair_cold_archives.py --dry-run
 
   # 正式执行
-  docker compose exec backend python /app/galleryvault/scripts/repair_cold_archives.py --archive-dir /archive
+  docker compose exec backend python /app/galleryvault/scripts/repair_cold_archives.py --execute
   ```
   脚本说明与备份恢复入口参见 **[备份与恢复 → 离线全量修复与元数据清洗工具](Backup#离线全量修复与元数据清洗工具)**；完整参数参见 **[部署指南 → 运维工具与离线修复脚本速查](Deployment#运维工具与离线修复脚本速查)**。
 
